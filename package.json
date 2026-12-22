@@ -1,0 +1,32 @@
+{
+  "name": "trade-info",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Trade Info — co ludzie mówią o aktywach w internecie. Briefing rynkowy z YouTube, TikToka, Instagrama, X, Bluesky i RSS.",
+  "scripts": {
+    "dev": "next dev -H 0.0.0.0 -p 3000",
+    "build": "next build",
+    "start": "next start -H 0.0.0.0 -p 3000",
+    "typecheck": "tsc --noEmit",
+    "db:push": "drizzle-kit push"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "drizzle-orm": "^0.45.4",
+    "next": "16.5.3",
+    "postgres": "^3.4.7",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "simple-icons": "^16.41.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "drizzle-kit": "^0.31.1",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}

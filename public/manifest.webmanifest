@@ -1,0 +1,59 @@
+{
+  "name": "Trade Info — briefing rynkowy",
+  "short_name": "Trade Info",
+  "description": "Co ludzie mówią o aktywach w internecie. Wydźwięk, powody zmiany ceny i skuteczność twórców.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#111715",
+  "theme_color": "#111715",
+  "lang": "pl",
+  "dir": "ltr",
+  "categories": ["finance", "news"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "share_target": {
+    "action": "/",
+    "method": "GET",
+    "enctype": "application/x-www-form-urlencoded",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  },
+  "shortcuts": [
+    {
+      "name": "Briefing",
+      "short_name": "Briefing",
+      "url": "/",
+      "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "Obserwowane",
+      "short_name": "Obserwowane",
+      "url": "/watched",
+      "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "Twórcy",
+      "short_name": "Twórcy",
+      "url": "/creators",
+      "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    }
+  ]
+}
