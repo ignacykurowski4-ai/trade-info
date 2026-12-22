@@ -1,0 +1,36 @@
+name: Import project
+
+on:
+  push:
+    paths:
+      - .github/workflows/import.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download source archive
+        run: |
+          set -euo pipefail
+          PAGE="https://tmpfiles.org/wSAY4UMV1if3/ti.tgz"
+          URL=$(curl -fsSL -A "Mozilla/5.0" "$PAGE" | grep -oE 'https://tmpfiles\.org/dl/[^"]+ti\.tgz' | head -1)
+          test -n "$URL"
+          curl -fsSL -A "Mozilla/5.0" -o /tmp/src.tar.gz "$URL"
+          echo "a05c669ce9f5901b37cd9264c12e7dfdb015683b5171457638ee0cf24bd8d7e3  /tmp/src.tar.gz" | sha256sum -c -
+      - name: Extract project files
+        run: |
+          tar -xzf /tmp/src.tar.gz -C .
+          rm -f .github/workflows/import.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+      - name: Commit files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Import Trade Info project"
+          git push
